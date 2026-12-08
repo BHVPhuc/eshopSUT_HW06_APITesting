@@ -12,14 +12,15 @@
 ## Workspace Structure
 ```text
 HW06/
-├── .github/workflows/   # CI/CD GitHub Actions (SUT + Newman)
-├── agent-skill/         # Self-drawn architecture diagram + pseudocode
-├── postman/             # Postman Collection, Environment, Data files (CSV)
-├── reports/             # Main Report, AI Audit Report, Bug Report, CICD Report, Newman HTML
-├── screenshots/         # Postman Console (X-Student-Id), CI runs, GitHub Issues
-├── test-cases/          # Step 1 Raw, Step 2 Audit + Excel, Step 3 Extended
-├── package.json         # Local Newman + newman-reporter-htmlextra
-└── README.md            # Overview, Self-Assessment Table & Test Summary
+├── .github/workflows/api-tests.yml   # CI/CD GitHub Actions (SUT + Newman)
+├── agent-skill/pseudocode.py         # AI-Driven Test Generator pseudocode
+├── postman/                          # Collection JSON, Environment JSON, Data CSVs
+├── reports/                          # Main Report, AI Audit Report, Bug Report, CICD Report, Newman HTML
+├── screenshots/                      # Postman Console (X-Student-Id), CI runs, GitHub Issues
+├── test-cases/                       # Step 1 Raw, Step 2 Audit + Excel, Step 3 Extended
+├── git_commit_log.txt                # Exported git commit history
+├── package.json                      # Local Newman + newman-reporter-htmlextra
+└── README.md                         # Overview, Self-Assessment Table & Test Summary
 ```
 
 ## Setup & Local Execution
@@ -32,9 +33,33 @@ HW06/
    npm run test:api
    ```
 
-## Test Summary (Pending Step 4 Execution)
-| API Endpoint | AI Generated | Audit: VALID | Audit: INVALID | Audit: INCOMPLETE | Extended |
+## Test Design & Newman Execution Summary
+
+### Design & Audit Summary (132 Planned Cases)
+| API Endpoint | AI Generated | Audit: VALID | Audit: INVALID | Audit: INCOMPLETE | Extended (Step 3) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `GET /api/products/:id` | 0 | 0 | 0 | 0 | 0 |
-| `POST /api/checkout` | 0 | 0 | 0 | 0 | 0 |
-| `PUT /api/admin/orders/:id/status` | 0 | 0 | 0 | 0 | 0 |
+| `GET /api/products/:id` | 38 | 33 | 2 | 3 | 6 |
+| `POST /api/checkout` | 38 | 30 | 1 | 7 | 6 |
+| `PUT /api/admin/orders/:id/status` | 38 | 31 | 1 | 6 | 6 |
+| **Total** | **114** | **94** | **4** | **16** | **18** |
+
+### Newman Execution Summary (`http://localhost:3000`)
+| Collection Folder | Collection Requests (HTTP Execs) | Failed Assertions (SUT Bugs) |
+| :--- | :---: | :---: |
+| `00 - Setup & Auth` | 3 (3) | 0 |
+| `01 - API 1: GET /api/products/:id (FR-06)` | 21 (26) | 15 |
+| `02 - API 2: POST /api/checkout (FR-08)` | 25 (28) | 9 |
+| `03 - API 3: PUT /api/admin/orders/:id/status (FR-18 + FR-10)` | 40 (40) | 5 |
+| **Newman Official Totals (`run.stats`)** | **97 requests** | **29 failed / 90 total (61 passed)** |
+
+## Self-Assessment Table
+| Deliverable | Status | Notes / Evidence |
+| :--- | :---: | :--- |
+| Main Report (MD + PDF) | MD Ready (PDF pending) | [reports/Main_Report.md](reports/Main_Report.md) |
+| Public GitHub Repo + Commit Log | Local Ready (New Repo Push pending) | [git_commit_log.txt](git_commit_log.txt) |
+| Postman Collection + Newman HTML + `X-Student-Id` Screenshot | Collection & HTML Ready (Screenshot pending) | [postman/eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [reports/newman-report.html](reports/newman-report.html) |
+| CI/CD Report (1 Pass + 1 Fail commit) | Workflow Ready (GitHub runs pending) | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [reports/CICD_Report.md](reports/CICD_Report.md) |
+| Excel Test Cases & Test Summary | Done | [test-cases/HW06_TestCases_Audited_23120328.xlsx](test-cases/HW06_TestCases_Audited_23120328.xlsx) |
+| AI Test-Generator Diagram (self-drawn) + Pseudocode | Pseudocode Ready (Diagram self-draw pending) | [agent-skill/pseudocode.py](agent-skill/pseudocode.py) |
+| Bug Report + GitHub Issues Screenshots | Bug Report Ready (Issues pending) | [reports/Bug_Report.md](reports/Bug_Report.md) |
+| AI Audit Report + AI Critique (200–300 words) | MD Ready (PDF pending) | [reports/AI_Audit_Report.md](reports/AI_Audit_Report.md) |
