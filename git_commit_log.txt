@@ -1,4 +1,6 @@
-﻿4d2a63f docs(final): refresh GitHub Issue screenshots with evidence and export PDF reports
+﻿32376df docs(reports): add mandatory AI declaration, align Postman features, and add Section 15 Self-Assessment Table
+60f0cc5 docs(git): update exported git commit log
+4d2a63f docs(final): refresh GitHub Issue screenshots with evidence and export PDF reports
 90c9205 docs(evidence): add architecture diagram, Postman/CI screenshots, and Newman bug evidence
 c3cae92 docs(ci): add real passing and failing CI/CD commit and run links
 e0d21ce ci: run passing smoke folder to verify green pipeline
