@@ -129,3 +129,45 @@ Danh sách đầy đủ và giải thích lý do AI bỏ sót được lưu tạ
 ## 4. AI Critique (Nhận xét quá trình làm việc với AI)
 
 Khi dùng AI sinh test case cho 3 API của EShop, điểm mạnh nhất là AI tạo nhanh bộ khung 114 test cases theo đúng kỹ thuật EP/BVA và sơ đồ trạng thái cơ bản. Tuy nhiên, lúc tự đối chiếu với `README.md`, tôi thấy AI vẫn mắc nhiều thiếu sót nên không thể dùng thẳng mà thiếu bước kiểm duyệt. Thứ nhất, vì `api_specification.md` không ghi rõ mã lỗi và JSON phản hồi, AI hay tự đoán status code mà quên ghi chú giả định, đồng thời chỉ kiểm tra mã `200` của `POST /api/checkout` hay `PUT .../status` mà bỏ qua bước gọi oracle (`GET /api/orders/my-orders`, `GET /api/cart`, `GET /api/admin/orders`) để kiểm tra dữ liệu thật trong DB. Thứ hai, AI dễ nhầm phạm vi quy định bảo mật, như gắn `SEC-04` (escape XSS trên giao diện UI) vào kết quả pass/fail của API. Thứ ba, AI bỏ sót các ca liên kết nhiều API hoặc nhiều vai trò — đây lại chính là những ca giúp tìm ra các bug nặng nhất khi chạy Newman như `POST /api/checkout` lưu thẳng `total_amount = 1`, giỏ hàng không bị xóa sau checkout (`FR-08`), user thường đổi được trạng thái đơn (`SEC-03`), user hủy được đơn đang `shipping` (`FR-10`), hay trạng thái `canceled` vẫn chuyển tiếp được sang `delivered`. Nguyên nhân là khi hỏi từng endpoint riêng, AI thường xét từng request đơn lẻ thay vì xâu chuỗi trạng thái chéo. Bài học rút ra là AI giúp lên khung nhanh nếu biết dẫn từng bước, nhưng người kiểm thử vẫn giữ vai trò thiết kế oracle, xử lý điểm mờ đặc tả và nghĩ ra các ca tấn công nghiệp vụ sâu.
+
+---
+
+## Phụ lục. Nhật ký hỗ trợ của OpenAI Codex
+
+Công cụ AI dùng trong các lượt dưới đây là OpenAI Codex. Ngày ghi nhận theo phiên làm việc là 08/12/2026 (UTC+7). Các yêu cầu được trích nguyên văn và kết quả được tóm lược.
+
+### Tương tác #9
+
+> kiểm tra lại HW06 tôi đã đầy đủ theo plan với vai trò làm Phúc
+
+Đối chiếu bài với kế hoạch của Phúc. Chỉ ra phạm vi CI, bằng chứng chạy test và số liệu cần đồng bộ.
+
+### Tương tác #10
+
+> kiểm tra lại giúp tôi
+
+Kiểm tra bản ZIP sau cập nhật. Xác nhận đã có bảng truy vết và báo cáo CSV, đồng thời ghi nhận các ca còn ở mức thiết kế.
+
+### Tương tác #11
+
+> dò lại giúp tôi
+
+Xác nhận đã có bằng chứng chạy cho 25 cặp trạng thái. Phát hiện báo cáo CI còn số cũ và bộ CSV mới chỉ kiểm tra mã HTTP.
+
+### Tương tác #12
+
+> chỉnh lại cho tôi rồi đóng gói đi
+
+Cập nhật số liệu CI, bổ sung đọc lại trạng thái đơn và chạy Newman trên backend cục bộ tách riêng. Kết quả 24/25 ca pass, 73/75 assertion pass. Đóng gói và kiểm tra ZIP.
+
+### Tương tác #13
+
+> kiểm tra đánh giá điểm lại giúp tôi
+
+Ước lượng 90/100 theo thang 30–30–30–10. Phát hiện dòng truy vết TC_ORD_26 trỏ sai request và nhật ký AI cần ghi nhận Codex.
+
+### Tương tác #14
+
+> kiểm tra đóng gói cho tôi
+
+Sửa bảng truy vết TC_ORD_26 theo request và báo cáo Newman hiện có. Bổ sung nhật ký Codex vào AI Audit và kiểm tra lại ZIP.

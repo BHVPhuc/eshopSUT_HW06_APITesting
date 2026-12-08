@@ -25,13 +25,13 @@ Tất cả 3 file CSV trong [postman/data/](../postman/data) đã được thự
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | [product_detail_ids.csv](../postman/data/product_detail_ids.csv) | `DD - API 1: product_detail_ids.csv` | 7 | 7 | **2 Pass / 5 Fail** (`BUG-01`) | [newman-dd-api1.html](newman-dd-api1.html) |
 | [checkout_partitions.csv](../postman/data/checkout_partitions.csv) | `DD - API 2: checkout_partitions.csv` | 6 | 24 | **2 Pass / 4 Fail** (`BUG-04`/`BUG-05`) | [newman-dd-api2.html](newman-dd-api2.html) |
-| [order_status_transitions.csv](../postman/data/order_status_transitions.csv) | `DD - API 3: order_status_transitions.csv` *(đủ 25/25 ma trận)* | 25 | 160 | **24 Pass / 1 Fail** (`TC_ORD_M24` = `BUG-08`) | [newman-dd-api3.html](newman-dd-api3.html) |
+| [order_status_transitions.csv](../postman/data/order_status_transitions.csv) | `DD - API 3: order_status_transitions.csv` *(đủ 25/25 ma trận)* | 25 | 210 | **73 Pass / 2 Fail** (cả 2 assertion fail thuộc `TC_ORD_M24`, `BUG-08`) | [newman-dd-api3.html](newman-dd-api3.html) |
 
 ---
 
 ## 3. Ma trận chuyển trạng thái đầy đủ `5 × 5` (`FR-10` — API 3: 25/25 ô đã thực thi)
 
-Toàn bộ 25 cặp `(Trạng thái đầu → Trạng thái đích)` cho `PUT /api/admin/orders/:id/status` đã được thực thi trực tiếp qua `order_status_transitions.csv` (`newman-dd-api3.html`, `24` Pass / `1` Fail `BUG-08`) và các request cô lập trong Collection chính (`newman-report.html`):
+Bộ CSV thực thi đủ 25 cặp trạng thái. Mỗi dòng kiểm tra ba điều kiện: trạng thái đã lưu trước khi chuyển, mã HTTP của lệnh chuyển và trạng thái đã lưu sau khi chuyển. Collection đọc lại đúng đơn theo ID qua `GET /api/admin/orders` trước và sau lệnh chuyển. Một chuyển hợp lệ phải lưu trạng thái đích. Một chuyển bị từ chối phải giữ nguyên trạng thái đầu. Kết quả gồm **24 ca pass và 1 ca fail**, với **73/75 assertion pass**. [Báo cáo Newman API 3](newman-dd-api3.html)
 
 | Start Status | Target Status | Expected (`FR-10`) | Mapped TC / CSV | Executed Result |
 | :--- | :--- | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Toàn bộ 25 cặp `(Trạng thái đầu → Trạng thái đích)` cho `PUT /
 | `canceled` | `pending` | Reject (`400`, final state) | CSV `TC_ORD_M21` | PASS (`400` in CSV `-d`) |
 | `canceled` | `confirmed` | Reject (`400`, final state) | `TC_ORD_12` + CSV `TC_ORD_M22` | PASS (`400` in Main & CSV) |
 | `canceled` | `shipping` | Reject (`400`, final state) | CSV `TC_ORD_M23` | PASS (`400` in CSV `-d`) |
-| `canceled` | `delivered` | Reject (`400`, final state) | `TC_ORD_13` + CSV `TC_ORD_M24` | FAIL (`200` in Main & CSV — `BUG-08`) |
+| `canceled` | `delivered` | Reject (`400`, final state) | `TC_ORD_13` + CSV `TC_ORD_M24` | FAIL (`200` in Main & CSV. CSV confirms stored status `delivered` instead of `canceled`, `BUG-08`) |
 | `canceled` | `canceled` | Reject (`400`, final state) | CSV `TC_ORD_M25` | PASS (`400` in CSV `-d`) |
 
 ---
@@ -219,7 +219,7 @@ Toàn bộ 25 cặp `(Trạng thái đầu → Trạng thái đích)` cho `PUT /
 | `TC_ORD_23` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Empty JSON body `{}` | Postman: `TC_ORD_23 - Empty body {} rejected` | Executed (Main) — PASS |
 | `TC_ORD_24` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Non-existent order ID `999999` | Postman: `TC_ORD_24 - Non-existent order ID 999999` | Executed (Main) — PASS |
 | `TC_ORD_25` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Boundary order ID `0` | Postman: `TC_ORD_25 - Boundary order ID 0` | Executed (Main) — PASS |
-| `TC_ORD_26` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Negative order ID `-1` | Postman: `TC_CHK_23 & 26 & 36 - Oracle GET /api/orders/my-orders verifies pending status & schema` | Executed (Main) — PASS |
+| `TC_ORD_26` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Negative order ID `-1` | Postman: `TC_ORD_26 - Negative order ID -1` | Executed (Main) — PASS |
 | `TC_ORD_27` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Non-numeric order ID `abc` | Postman: `TC_ORD_27 - Non-numeric order ID abc` | Executed (Main) — PASS |
 | `TC_ORD_28` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Missing `Authorization` header | Postman: `TC_ORD_28 - Missing Authorization header (SEC-02)` | Executed (Main) — PASS |
 | `TC_ORD_29` | API 3 (`PUT /api/admin/orders/:id/status`) | VALID | Invalid JWT token | Postman: `TC_ORD_29 - Invalid JWT token (SEC-02)` | Executed (Main) — PASS |
@@ -245,7 +245,7 @@ Toàn bộ 25 cặp `(Trạng thái đầu → Trạng thái đích)` cho `PUT /
 | `TC_CHK_EXT_05` | API 2 (`POST /api/checkout`) | EXTEND (VALID) | Security - Mass Assignment | Postman: `TC_CHK_EXT_05 - Mass assignment user_id=1 & status='delivered' in checkout body` | Executed (Main) — PASS |
 | `TC_CHK_EXT_06` | API 2 (`POST /api/checkout`) | EXTEND (VALID) | Robustness - Malformed JSON | Postman: `TC_CHK_EXT_06 - Malformed raw JSON syntax` | Executed (Main) — PASS |
 | `TC_ORD_EXT_01` | API 3 (`PUT /api/admin/orders/:id/status`) | EXTEND (VALID) | Cross-API - FR-10 | Postman: `TC_ORD_EXT_01 - Cross-API: User tries to cancel Order E while in shipping (FR-10)` | Executed (Main) — FAIL (`BUG-07`) |
-| `TC_ORD_EXT_02` | API 3 (`PUT /api/admin/orders/:id/status`) | EXTEND (VALID) | Spec Ambiguity - FR-10 | Postman: `TC_PDET_24 & EXT_02 - Deleted product returns 404` | Executed (Main) — PASS |
+| `TC_ORD_EXT_02` | API 3 (`PUT /api/admin/orders/:id/status`) | EXTEND (VALID) | Spec Ambiguity - FR-10 | Postman: `TC_ORD_EXT_02 - Spec Ambiguity: Admin attempts shipping -> canceled (FR-10)` | Executed (Main) — PASS |
 | `TC_ORD_EXT_03` | API 3 (`PUT /api/admin/orders/:id/status`) | EXTEND (VALID) | State - Oracle Check | Postman: `TC_ORD_11 & EXT_03 - Invalid transition delivered -> canceled (FR-10 Final State)` | Executed (Main) — PASS |
 | `TC_ORD_EXT_04` | API 3 (`PUT /api/admin/orders/:id/status`) | EXTEND (VALID) | Security - JWT Forgery | Postman: `TC_ORD_EXT_04 - Forged unsigned JWT (alg: none, role: admin)` | Executed (Main) — PASS |
 | `TC_ORD_EXT_05` | API 3 (`PUT /api/admin/orders/:id/status`) | EXTEND (VALID) | Security - JWT Tamper | Postman: `TC_ORD_EXT_05 - Security: Tampered JWT payload role=admin rejected (SEC-02)` | Executed (Main) — PASS |

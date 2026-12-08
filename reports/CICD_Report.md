@@ -5,7 +5,7 @@
 - **Workflow file:** [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml)
 - **Trigger:** `push` / `pull_request` trên nhánh `main` hoặc `master`, và `workflow_dispatch`.
 - **Chiến lược bộ test trên CI:**
-  - `postman/eshop_hw06.postman_collection.json` là **bộ kiểm thử phát hiện lỗi đầy đủ** (`97` requests, `90` assertions, phát hiện `29` assertion fail ứng với `8` bug chưa vá của EShop SUT: `BUG-01` – `BUG-08`).
+  - `postman/eshop_hw06.postman_collection.json` là **bộ kiểm thử phát hiện lỗi đầy đủ** (`152` HTTP requests, `129` assertions, phát hiện `44` assertion fail ứng với `8` bug chưa vá của EShop SUT: `BUG-01` – `BUG-08`).
   - Để CI/CD hoạt động đúng vai trò *regression quality gate* trên nền EShop SUT gốc chưa sửa mã nguồn, workflow chạy toàn bộ collection [eshop_hw06_ci_regression.postman_collection.json](../postman/eshop_hw06_ci_regression.postman_collection.json) (bao phủ **cả 4 folder / cả 3 API được giao**: `00 - Setup & Auth`, `01 - API 1: GET /api/products/:id`, `02 - API 2: POST /api/checkout`, `03 - API 3: PUT /api/admin/orders/:id/status` — tổng cộng `60` HTTP executions, `53` assertions, không dùng `--folder` giới hạn).
 - **Các bước thực thi tự động trong GitHub Actions:**
   1. Checkout repo HW06 của Phúc và repo SUT `kqanGit/eshop-sut`.

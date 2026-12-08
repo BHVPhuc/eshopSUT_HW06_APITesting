@@ -40,7 +40,7 @@ HW06/
 - **Test cases designed:** `132` (`114` AI generated + `18` Extend) → **`128` active planned cases** after excluding `4 INVALID` (`TC_PDET_30`, `TC_PDET_32`, `TC_CHK_32`, `TC_ORD_33`), matching `HW06_TestCases_Audited_23120328.xlsx`.
 - **Execution reconciliation (see [Test_Traceability_Matrix.md](reports/Test_Traceability_Matrix.md)) — 100% (`128/128`) active cases executed (`0` Design-Only):**
   - **Main Collection (`newman-report.html`):** `125` design cases covered/merged (`73` PASS / `52` FAIL) across `128` requests (`152` HTTP execs, `129` assertions: `85` passed, `44` failed).
-  - **CSV Data-Driven Runs (`newman -d`):** `38` CSV rows across 3 files (`7` + `6` + `25`), including all **25/25** `5 × 5` state transitions for API 3 and adding `3` unique cases (`TC_PDET_EXT_06`, `TC_CHK_04`, `TC_ORD_09`) — reports: [newman-dd-api1.html](reports/newman-dd-api1.html), [newman-dd-api2.html](reports/newman-dd-api2.html), [newman-dd-api3.html](reports/newman-dd-api3.html).
+  - **CSV Data-Driven Runs (`newman -d`):** `38` CSV rows across 3 files (`7` + `6` + `25`), including all **25/25** `5 × 5` state transitions for API 3 with stored status checked before and after each transition (**24 cases passed, 1 failed**, **73/75 assertions passed**) and adding `3` unique cases (`TC_PDET_EXT_06`, `TC_CHK_04`, `TC_ORD_09`) — reports: [newman-dd-api1.html](reports/newman-dd-api1.html), [newman-dd-api2.html](reports/newman-dd-api2.html), [newman-dd-api3.html](reports/newman-dd-api3.html).
 - **Genuine bugs reproduced & reported:** `8` (`BUG-01` – `BUG-08`; personal repo Issues `#1`–`#8`, shared SUT repo `kqanGit/eshop-sut` Issues `#202`–`#209`)
 
 ### Design & Audit Summary (132 Designed → 128 Active Audited Cases)
