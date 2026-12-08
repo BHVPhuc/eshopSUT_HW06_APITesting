@@ -1,4 +1,8 @@
-﻿32376df docs(reports): add mandatory AI declaration, align Postman features, and add Section 15 Self-Assessment Table
+﻿d41ac9a docs(review): finalize 3-API CI/CD report, CSV data-driven runs, 132/128 traceability matrix, and PDF reports
+973365b ci: run full 3-API CI regression suite (all API test cases passing)
+f918e5e ci: verify red quality gate with exactly 1 failing API test case (TC_CI_FAIL_01)
+478938e docs(git): update final git commit log
+32376df docs(reports): add mandatory AI declaration, align Postman features, and add Section 15 Self-Assessment Table
 60f0cc5 docs(git): update exported git commit log
 4d2a63f docs(final): refresh GitHub Issue screenshots with evidence and export PDF reports
 90c9205 docs(evidence): add architecture diagram, Postman/CI screenshots, and Newman bug evidence
