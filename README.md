@@ -38,10 +38,9 @@ HW06/
 
 - **APIs tested:** `3` (`GET /api/products/:id`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`)
 - **Test cases designed:** `132` (`114` AI generated + `18` Extend) → **`128` active planned cases** after excluding `4 INVALID` (`TC_PDET_30`, `TC_PDET_32`, `TC_CHK_32`, `TC_ORD_33`), matching `HW06_TestCases_Audited_23120328.xlsx`.
-- **Execution reconciliation (see [Test_Traceability_Matrix.md](reports/Test_Traceability_Matrix.md)):**
-  - **Main Collection (`newman-report.html`):** `85` design cases covered/merged (`51` PASS / `34` FAIL) across `89` requests (`97` HTTP execs, `90` assertions: `61` passed, `29` failed).
-  - **CSV Data-Driven Runs (`newman -d`):** `21` CSV rows across 3 files (`7` + `6` + `8`), adding `3` unique cases (`TC_PDET_EXT_06`, `TC_CHK_04`, `TC_ORD_09`) — reports: [newman-dd-api1.html](reports/newman-dd-api1.html), [newman-dd-api2.html](reports/newman-dd-api2.html), [newman-dd-api3.html](reports/newman-dd-api3.html).
-  - **Design-Only (Excel/Audit, not standalone automated requests):** `40` secondary partition/ambiguity cases.
+- **Execution reconciliation (see [Test_Traceability_Matrix.md](reports/Test_Traceability_Matrix.md)) — 100% (`128/128`) active cases executed (`0` Design-Only):**
+  - **Main Collection (`newman-report.html`):** `125` design cases covered/merged (`73` PASS / `52` FAIL) across `128` requests (`152` HTTP execs, `129` assertions: `85` passed, `44` failed).
+  - **CSV Data-Driven Runs (`newman -d`):** `38` CSV rows across 3 files (`7` + `6` + `25`), including all **25/25** `5 × 5` state transitions for API 3 and adding `3` unique cases (`TC_PDET_EXT_06`, `TC_CHK_04`, `TC_ORD_09`) — reports: [newman-dd-api1.html](reports/newman-dd-api1.html), [newman-dd-api2.html](reports/newman-dd-api2.html), [newman-dd-api3.html](reports/newman-dd-api3.html).
 - **Genuine bugs reproduced & reported:** `8` (`BUG-01` – `BUG-08`; personal repo Issues `#1`–`#8`, shared SUT repo `kqanGit/eshop-sut` Issues `#202`–`#209`)
 
 ### Design & Audit Summary (132 Designed → 128 Active Audited Cases)
@@ -56,10 +55,10 @@ HW06/
 | Collection Folder | Collection Requests (HTTP Execs) | Failed Assertions (SUT Bugs) |
 | :--- | :---: | :---: |
 | `00 - Setup & Auth` | 3 (3) | 0 |
-| `01 - API 1: GET /api/products/:id (FR-06)` | 21 (26) | 15 |
-| `02 - API 2: POST /api/checkout (FR-08)` | 25 (28) | 9 |
-| `03 - API 3: PUT /api/admin/orders/:id/status (FR-18 + FR-10)` | 40 (40) | 5 |
-| **Newman Official Totals (`run.stats`)** | **97 requests** | **29 failed / 90 total (61 passed)** |
+| `01 - API 1: GET /api/products/:id (FR-06)` | 31 (38) | 22 |
+| `02 - API 2: POST /api/checkout (FR-08)` | 42 (52) | 17 |
+| `03 - API 3: PUT /api/admin/orders/:id/status (FR-18 + FR-10)` | 52 (59) | 5 |
+| **Newman Official Totals (`run.stats`)** | **152 requests** | **44 failed / 129 total (85 passed)** |
 
 ## Self-Assessment Table
 

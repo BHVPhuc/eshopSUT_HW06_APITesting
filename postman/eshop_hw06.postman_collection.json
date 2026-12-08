@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "23120328-hw06-eshop-phuc",
+    "_postman_id": "cbb20c8a-2861-43f0-b864-cca91aad708d",
     "name": "HW06 EShop API Testing (Phuc - 23120328)",
     "description": "API Testing collection for GET /api/products/:id, POST /api/checkout, and PUT /api/admin/orders/:id/status against http://localhost:3000",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -954,6 +954,326 @@
               }
             }
           ]
+        },
+        {
+          "name": "TC_PDET_17 - Special characters @#$ in ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Special chars ID returns 400 or 404 (REST assumption, FR-06)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/%40%23%24",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "%40%23%24"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_18 - Literal string null as ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Literal null ID returns 400 or 404 (REST assumption, FR-06)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/null",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "null"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_19 - Literal string undefined as ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Literal undefined ID returns 400 or 404 (REST assumption, FR-06)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/undefined",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "undefined"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_20 - Negative decimal -1.5 as ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Negative decimal ID returns 400 or 404 (REST assumption, FR-06)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/-1.5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "-1.5"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_21 - Very long string ID (255 chars)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"255-char ID returns 400 or 404 (REST assumption, FR-06)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_22 - Extra unexpected query parameter with valid ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid ID with extra query param returns 200 single object\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.eql(1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1?extra=foo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "extra",
+                  "value": "foo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_23 - Newly added product is immediately retrievable by ID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "pm.sendRequest({ url: `${baseUrl}/api/products`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ name: \"Temp HW06 Product\", price: 123000, description: \"Temp test\", imageUrl: \"https://example.com/p.png\", category_id: 1 }) } }, (err, res) => {",
+                  "  const data = res.json();",
+                  "  pm.collectionVariables.set(\"tempProdId\", data.id);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Newly added product is retrievable with 200\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().name).to.eql(\"Temp HW06 Product\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{tempProdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{tempProdId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_24 & EXT_02 - Deleted product returns 404",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const pid = pm.collectionVariables.get(\"tempProdId\");",
+                  "pm.sendRequest({ url: `${baseUrl}/api/products/${pid}`, method: \"DELETE\", header: { \"X-Student-Id\": \"23120328\" } });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Deleted product must return 404 (not 200 {})\", () => { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{tempProdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{tempProdId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_28 - Security SQLi UNION SELECT in :id (SEC-05)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"UNION SELECT SQLi rejected with 400/404 and no DB leak\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1%20UNION%20SELECT%201,2,3,4,5,6--",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "1%20UNION%20SELECT%201,2,3,4,5,6--"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_PDET_31 - Unsupported PATCH /api/products/1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unsupported PATCH method rejected with 404 or 405\", () => { pm.expect(pm.response.code).to.be.oneOf([404, 405]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "1"
+              ]
+            }
+          }
         }
       ]
     },
@@ -2184,6 +2504,773 @@
               }
             }
           ]
+        },
+        {
+          "name": "TC_CHK_02 - Checkout with multiple items in cart",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const email = \"chk_multi_23120328@eshop.com\";",
+                  "pm.sendRequest({ url: `${baseUrl}/api/register`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ name: \"Multi User\", email, password: \"Password123!\" }) } }, () => {",
+                  "  pm.sendRequest({ url: `${baseUrl}/api/login`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ email, password: \"Password123!\" }) } }, (e, r) => {",
+                  "    const tok = r.json().token;",
+                  "    pm.collectionVariables.set(\"chkMultiToken\", tok);",
+                  "    pm.sendRequest({ url: `${baseUrl}/api/cart`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${tok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ id: 1, name: \"iPhone 15 Pro Max\", price: 30000000, quantity: 1 }) } }, () => {",
+                  "      pm.sendRequest({ url: `${baseUrl}/api/cart`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${tok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ id: 2, name: \"Samsung Galaxy S24 Ultra\", price: 25000000, quantity: 1 }) } });",
+                  "    });",
+                  "  });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Multi-item checkout succeeds (200/201) with orderId\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201]); pm.expect(pm.response.json().orderId).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkMultiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 55000000,\n  \"shipping_address\": \"456 Nguyen Hue, Q1, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_07 - Non-numeric string total_amount (\"abc\")",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Non-numeric total_amount rejected with 400 (FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": \"abc\",\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_08 - Null total_amount",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Null total_amount rejected with 400 (FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": null,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_09 - Missing total_amount key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Missing total_amount handled cleanly (200 recalc or 400)\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201, 400]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_12 - Very long shipping_address (500+ chars)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Very long shipping_address handled without 500 (200/400)\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201, 400]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": \"123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - 123 Duong Le Loi, Phuong Ben Nghe, Quan 1, TP.HCM - \"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_13 - Vietnamese UTF-8 characters in shipping_address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Vietnamese UTF-8 shipping_address succeeds (200/201)\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": \"227 Nguyễn Văn Cừ, Phường 4, Quận 5, TP. Hồ Chí Minh\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_15 - Non-string numeric shipping_address (12345)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Numeric shipping_address rejected with 400 (FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": 12345\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_17 - JSON array body [] instead of object",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Array body [] rejected with 400 (FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[]"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_18 - Extra unexpected field discount_code in body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Extra field discount_code ignored or rejected cleanly (200/400)\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201, 400]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\",\n  \"discount_code\": \"FREE99\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_19 - Very large total_amount (999999999999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Very large total_amount must not be blindly stored (400 or recalc)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 999999999999,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_20 - Boolean shipping_address (true)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Boolean shipping_address rejected with 400 (FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_21 - Null shipping_address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Null shipping_address rejected with 400 (FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_22 - Wrong HTTP GET on /api/checkout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unsupported GET /api/checkout rejected with 404 or 405\", () => { pm.expect(pm.response.code).to.be.oneOf([404, 405]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_27 - User can add new item and checkout again",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const tok = pm.collectionVariables.get(\"chkValidToken\");",
+                  "pm.sendRequest({ url: `${baseUrl}/api/cart`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${tok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ id: 2, name: \"Samsung Galaxy S24 Ultra\", price: 25000000, quantity: 1 }) } });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Subsequent checkout after adding new item succeeds (200/201)\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 25000000,\n  \"shipping_address\": \"789 Tran Hung Dao, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_31 - Tampered JWT signature (SEC-02)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Tampered JWT signature rejected with 401 or 403 (SEC-02)\", () => { pm.expect(pm.response.code).to.be.oneOf([401, 403]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}tampered",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_33 - SQLi payload in shipping_address (SEC-05)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"SQLi in shipping_address does not cause 500 DB error (SEC-05)\", () => { pm.expect(pm.response.code).to.be.oneOf([200, 201, 400]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkValidToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": \"'); DROP TABLE orders;--\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_CHK_EXT_04 - Cart isolation: User B with empty cart cannot checkout User A cart",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const email = \"chk_iso_b_23120328@eshop.com\";",
+                  "pm.sendRequest({ url: `${baseUrl}/api/register`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ name: \"Iso B\", email, password: \"Password123!\" }) } }, () => {",
+                  "  pm.sendRequest({ url: `${baseUrl}/api/login`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ email, password: \"Password123!\" }) } }, (e, r) => {",
+                  "    pm.collectionVariables.set(\"chkIsoBToken\", r.json().token);",
+                  "  });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"User B with empty cart must be rejected (400, FR-08)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chkIsoBToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 30000000,\n  \"shipping_address\": \"Isolation Test Addr\"\n}"
+            }
+          }
         }
       ]
     },
@@ -4257,6 +5344,608 @@
               }
             }
           ]
+        },
+        {
+          "name": "TC_ORD_05 - Valid cancel transition confirmed -> canceled (FR-10)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const uTok = pm.environment.get(\"userToken\");",
+                  "const aTok = pm.environment.get(\"adminToken\");",
+                  "pm.sendRequest({ url: `${baseUrl}/api/checkout`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${uTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ total_amount: 30000000, shipping_address: \"Order F Confirmed->Canceled\" }) } }, (e, r) => {",
+                  "  const oid = r.json().orderId;",
+                  "  pm.collectionVariables.set(\"orderFId\", oid);",
+                  "  pm.sendRequest({ url: `${baseUrl}/api/admin/orders/${oid}/status`, method: \"PUT\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${aTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ status: \"confirmed\" }) } });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid transition confirmed -> canceled succeeds (200, FR-10)\", () => { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderFId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderFId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"canceled\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_08 - Invalid skip transition confirmed -> delivered (FR-10)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const uTok = pm.environment.get(\"userToken\");",
+                  "const aTok = pm.environment.get(\"adminToken\");",
+                  "pm.sendRequest({ url: `${baseUrl}/api/checkout`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${uTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ total_amount: 30000000, shipping_address: \"Order G Confirmed Tests\" }) } }, (e, r) => {",
+                  "  const oid = r.json().orderId;",
+                  "  pm.collectionVariables.set(\"orderGId\", oid);",
+                  "  pm.sendRequest({ url: `${baseUrl}/api/admin/orders/${oid}/status`, method: \"PUT\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${aTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ status: \"confirmed\" }) } });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid skip confirmed -> delivered rejected (400, FR-10)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_15 - Invalid backward transition confirmed -> pending (FR-10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid backward confirmed -> pending rejected (400, FR-10)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"pending\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_EXT_02 - Spec Ambiguity: Admin attempts shipping -> canceled (FR-10)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const uTok = pm.environment.get(\"userToken\");",
+                  "const aTok = pm.environment.get(\"adminToken\");",
+                  "pm.sendRequest({ url: `${baseUrl}/api/checkout`, method: \"POST\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${uTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ total_amount: 30000000, shipping_address: \"Order H Shipping->Canceled\" }) } }, (e, r) => {",
+                  "  const oid = r.json().orderId;",
+                  "  pm.collectionVariables.set(\"orderHId\", oid);",
+                  "  pm.sendRequest({ url: `${baseUrl}/api/admin/orders/${oid}/status`, method: \"PUT\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${aTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ status: \"confirmed\" }) } }, () => {",
+                  "    pm.sendRequest({ url: `${baseUrl}/api/admin/orders/${oid}/status`, method: \"PUT\", header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${aTok}`, \"X-Student-Id\": \"23120328\" }, body: { mode: \"raw\", raw: JSON.stringify({ status: \"shipping\" }) } });",
+                  "  });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Admin shipping -> canceled rejected with 400 (Spec Ambiguity observed)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderHId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderHId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"canceled\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_17 - Out-of-enum status \"done\" rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Out-of-enum status done rejected (400)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_20 - Null status value rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Null status rejected (400)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_21 - Numeric status 1 rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Numeric status 1 rejected (400)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_22 - Array status [\"confirmed\"] rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Array status rejected (400)\", () => { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": [\n    \"confirmed\"\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_25 - Boundary order ID 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Boundary order ID 0 rejected (400/404)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/0/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "0",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_26 - Negative order ID -1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Negative order ID -1 rejected (400/404)\", () => { pm.expect(pm.response.code).to.be.oneOf([400, 404]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/-1/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "-1",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_34 - Unsupported POST /api/admin/orders/1/status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unsupported POST method rejected (404/405)\", () => { pm.expect(pm.response.code).to.be.oneOf([404, 405]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/1/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "1",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC_ORD_EXT_05 - Security: Tampered JWT payload role=admin rejected (SEC-02)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Tampered JWT payload rejected with 401 or 403 (SEC-02)\", () => { pm.expect(pm.response.code).to.be.oneOf([401, 403]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJ0ZXN0QGVzaG9wLmNvbSIsInJvbGUiOiJhZG1pbiJ9.invalid_signature_tampered",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderGId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderGId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipping\"\n}"
+            }
+          }
         }
       ]
     }

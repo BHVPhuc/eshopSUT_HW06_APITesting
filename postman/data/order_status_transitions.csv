@@ -1,9 +1,26 @@
 caseId,startStatus,targetStatus,expectedStatus,transitionType,description
-TC_ORD_DATA_01,pending,confirmed,200,Valid,Normal confirmation
-TC_ORD_DATA_02,confirmed,shipping,200,Valid,Admin ships order
-TC_ORD_DATA_03,shipping,delivered,200,Valid,Admin completes delivery
-TC_ORD_DATA_04,pending,canceled,200,Valid,Cancel from pending
-TC_ORD_DATA_05,pending,shipping,400,Invalid Skip,Skip confirmed state
-TC_ORD_DATA_06,delivered,canceled,400,Invalid Final,Leave delivered final state
-TC_ORD_DATA_07,canceled,confirmed,400,Invalid Final,Leave canceled final state
-TC_ORD_DATA_08,shipping,confirmed,400,Invalid Backward,Move backward from shipping
+TC_ORD_M01,pending,pending,400,Invalid Self,Self-transition pending -> pending (TC_ORD_14)
+TC_ORD_M02,pending,confirmed,200,Valid,Normal confirmation pending -> confirmed (TC_ORD_01)
+TC_ORD_M03,pending,shipping,400,Invalid Skip,Skip confirmed pending -> shipping (TC_ORD_06)
+TC_ORD_M04,pending,delivered,400,Invalid Skip,Skip confirmed/shipping pending -> delivered (TC_ORD_07)
+TC_ORD_M05,pending,canceled,200,Valid,Valid cancel pending -> canceled (TC_ORD_04)
+TC_ORD_M06,confirmed,pending,400,Invalid Backward,Backward confirmed -> pending (TC_ORD_15)
+TC_ORD_M07,confirmed,confirmed,400,Invalid Self,Self-transition confirmed -> confirmed
+TC_ORD_M08,confirmed,shipping,200,Valid,Admin ships order confirmed -> shipping (TC_ORD_02)
+TC_ORD_M09,confirmed,delivered,400,Invalid Skip,Skip shipping confirmed -> delivered (TC_ORD_08)
+TC_ORD_M10,confirmed,canceled,200,Valid,Valid cancel confirmed -> canceled (TC_ORD_05)
+TC_ORD_M11,shipping,pending,400,Invalid Backward,Backward shipping -> pending
+TC_ORD_M12,shipping,confirmed,400,Invalid Backward,Backward shipping -> confirmed (TC_ORD_09)
+TC_ORD_M13,shipping,shipping,400,Invalid Self,Self-transition shipping -> shipping
+TC_ORD_M14,shipping,delivered,200,Valid,Admin completes delivery shipping -> delivered (TC_ORD_03)
+TC_ORD_M15,shipping,canceled,400,Spec Ambiguity,Admin cancel while shipping (TC_ORD_EXT_02)
+TC_ORD_M16,delivered,pending,400,Invalid Final,Leave delivered final state -> pending
+TC_ORD_M17,delivered,confirmed,400,Invalid Final,Leave delivered final state -> confirmed
+TC_ORD_M18,delivered,shipping,400,Invalid Final,Leave delivered final state -> shipping (TC_ORD_10)
+TC_ORD_M19,delivered,delivered,400,Invalid Final,Self-transition delivered -> delivered
+TC_ORD_M20,delivered,canceled,400,Invalid Final,Leave delivered final state -> canceled (TC_ORD_11)
+TC_ORD_M21,canceled,pending,400,Invalid Final,Leave canceled final state -> pending
+TC_ORD_M22,canceled,confirmed,400,Invalid Final,Leave canceled final state -> confirmed (TC_ORD_12)
+TC_ORD_M23,canceled,shipping,400,Invalid Final,Leave canceled final state -> shipping
+TC_ORD_M24,canceled,delivered,400,Invalid Final,Leave canceled final state -> delivered (TC_ORD_13 / BUG-08)
+TC_ORD_M25,canceled,canceled,400,Invalid Final,Self-transition canceled -> canceled
