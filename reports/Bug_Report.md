@@ -19,7 +19,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
 
 ### BUG-01: `[FR-06] GET /api/products/:id returns 200 OK {} instead of 404/400 for non-existent, boundary, invalid, and SQLi IDs`
 - **Endpoint:** `GET /api/products/:id`
-- **Severity:** Major | **Spec Violated:** `FR-06` (và chuẩn REST 404/400)
+- **Severity:** Major | **Spec Violated:** `FR-06` + **Giả định chuẩn REST** *(lưu ý: `api_specification.md` không quy định mã lỗi HTTP cho `:id` không tồn tại hoặc sai định dạng; nhóm kiểm thử đặt giả định rõ là `404 Not Found` cho ID không tồn tại và `400`/`404` cho ID sai kiểu/biên âm, thay vì trả `200 OK {}`)*
 - **Steps to Reproduce:**
   1. Gửi `GET http://localhost:3000/api/products/999999` (`TC_PDET_05`), `GET /api/products/6` (`max + 1`, `TC_PDET_04`), `GET /api/products/0` (`TC_PDET_06`), `GET /api/products/-1` (`TC_PDET_07`).
   2. Gửi `GET /api/products/1.5` (`TC_PDET_08`), `GET /api/products/abc` (`TC_PDET_09`), `GET /api/products/true` (`TC_PDET_10`), `GET /api/products/%27` (`TC_PDET_13`), và các chuỗi `1%20OR%201%3D1` (`TC_PDET_25`), `..%2F..%2Fapi%2Fadmin%2Fusers` (`TC_PDET_29`).

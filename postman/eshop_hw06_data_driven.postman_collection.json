@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "hw06-eshop-data-driven-23120328",
+    "name": "HW06 EShop Data-Driven Suite (Phuc - 23120328)",
+    "description": "Collection dành riêng cho Collection Runner / Newman -d với 3 file CSV tại postman/data/*.csv.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get(\"studentId\") || \"23120328\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: sid });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "DD - API 1: product_detail_ids.csv",
+      "item": [
+        {
+          "name": "DD_API1 - GET /api/products/:id ({{caseId}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = Number(pm.iterationData.get(\"expectedStatus\"));",
+                  "const cid = pm.iterationData.get(\"caseId\");",
+                  "pm.test(`[${cid}] Status matches CSV expectedStatus (${expected})`, function () {",
+                  "  pm.response.to.have.status(expected);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productIdParam}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productIdParam}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DD - API 2: checkout_partitions.csv",
+      "item": [
+        {
+          "name": "DD_API2 - POST /api/checkout ({{caseId}})",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const email = `dd_chk_${Date.now()}_${Math.floor(Math.random()*10000)}@eshop.com`;",
+                  "pm.sendRequest({",
+                  "  url: `${baseUrl}/api/register`,",
+                  "  method: \"POST\",",
+                  "  header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" },",
+                  "  body: { mode: \"raw\", raw: JSON.stringify({ name: \"DD Checkout\", email, password: \"Password123!\" }) }",
+                  "}, () => {",
+                  "  pm.sendRequest({",
+                  "    url: `${baseUrl}/api/login`,",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({ email, password: \"Password123!\" }) }",
+                  "  }, (err, res) => {",
+                  "    const token = res.json().token;",
+                  "    pm.variables.set(\"ddUserToken\", token);",
+                  "    pm.sendRequest({",
+                  "      url: `${baseUrl}/api/cart`,",
+                  "      method: \"POST\",",
+                  "      header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${token}`, \"X-Student-Id\": \"23120328\" },",
+                  "      body: { mode: \"raw\", raw: JSON.stringify({ id: 1, name: \"iPhone 15 Pro Max\", price: 30000000, quantity: 1 }) }",
+                  "    });",
+                  "  });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = Number(pm.iterationData.get(\"expectedStatus\"));",
+                  "const cid = pm.iterationData.get(\"caseId\");",
+                  "pm.test(`[${cid}] Status matches CSV expectedStatus (${expected})`, function () {",
+                  "  pm.response.to.have.status(expected);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ddUserToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": {{totalAmount}},\n  \"shipping_address\": \"{{shippingAddress}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DD - API 3: order_status_transitions.csv",
+      "item": [
+        {
+          "name": "DD_API3 - PUT /api/admin/orders/:id/status ({{caseId}})",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || \"http://localhost:3000\";",
+                  "const startStatus = pm.iterationData.get(\"startStatus\");",
+                  "function login(email, password, cb) {",
+                  "  pm.sendRequest({",
+                  "    url: `${baseUrl}/api/login`,",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\", \"X-Student-Id\": \"23120328\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({ email, password }) }",
+                  "  }, (err, res) => cb(res.json().token));",
+                  "}",
+                  "function stepOrder(adminToken, orderId, steps, done) {",
+                  "  if (!steps.length) return done();",
+                  "  const st = steps.shift();",
+                  "  pm.sendRequest({",
+                  "    url: `${baseUrl}/api/admin/orders/${orderId}/status`,",
+                  "    method: \"PUT\",",
+                  "    header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${adminToken}`, \"X-Student-Id\": \"23120328\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({ status: st }) }",
+                  "  }, () => stepOrder(adminToken, orderId, steps, done));",
+                  "}",
+                  "login(\"admin@eshop.com\", \"Admin123!\", (adminToken) => {",
+                  "  pm.variables.set(\"ddAdminToken\", adminToken);",
+                  "  login(\"test@eshop.com\", \"Test1234!\", (userToken) => {",
+                  "    pm.sendRequest({",
+                  "      url: `${baseUrl}/api/cart`,",
+                  "      method: \"POST\",",
+                  "      header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${userToken}`, \"X-Student-Id\": \"23120328\" },",
+                  "      body: { mode: \"raw\", raw: JSON.stringify({ id: 1, name: \"iPhone 15 Pro Max\", price: 30000000, quantity: 1 }) }",
+                  "    }, () => {",
+                  "      pm.sendRequest({",
+                  "        url: `${baseUrl}/api/checkout`,",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${userToken}`, \"X-Student-Id\": \"23120328\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({ total_amount: 30000000, shipping_address: \"DD Test Address\" }) }",
+                  "      }, (err, res) => {",
+                  "        const oid = res.json().orderId;",
+                  "        pm.variables.set(\"ddOrderId\", oid);",
+                  "        const map = { pending: [], confirmed: [\"confirmed\"], shipping: [\"confirmed\", \"shipping\"], delivered: [\"confirmed\", \"shipping\", \"delivered\"], canceled: [\"canceled\"] };",
+                  "        stepOrder(adminToken, oid, [...(map[startStatus] || [])], () => {});",
+                  "      });",
+                  "    });",
+                  "  });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = Number(pm.iterationData.get(\"expectedStatus\"));",
+                  "const cid = pm.iterationData.get(\"caseId\");",
+                  "pm.test(`[${cid}] Transition ${pm.iterationData.get(\"startStatus\")} -> ${pm.iterationData.get(\"targetStatus\")} returns ${expected}`, function () {",
+                  "  pm.response.to.have.status(expected);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ddAdminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"{{targetStatus}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{ddOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{ddOrderId}}",
+                "status"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

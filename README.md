@@ -37,18 +37,20 @@ HW06/
 ## Test Design & Newman Execution Summary
 
 - **APIs tested:** `3` (`GET /api/products/:id`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`)
-- **Test cases generated (AI):** `114` (`94 VALID`, `4 INVALID`, `16 INCOMPLETE`)
-- **Test cases added (Extend):** `18` (`6` per API) — **Total planned:** `132`
-- **Executed (Newman on `http://localhost:3000`):** `97` HTTP requests, `90` assertions (`61` passed, `29` failed)
+- **Test cases designed:** `132` (`114` AI generated + `18` Extend) → **`128` active planned cases** after excluding `4 INVALID` (`TC_PDET_30`, `TC_PDET_32`, `TC_CHK_32`, `TC_ORD_33`), matching `HW06_TestCases_Audited_23120328.xlsx`.
+- **Execution reconciliation (see [Test_Traceability_Matrix.md](reports/Test_Traceability_Matrix.md)):**
+  - **Main Collection (`newman-report.html`):** `85` design cases covered/merged (`51` PASS / `34` FAIL) across `89` requests (`97` HTTP execs, `90` assertions: `61` passed, `29` failed).
+  - **CSV Data-Driven Runs (`newman -d`):** `21` CSV rows across 3 files (`7` + `6` + `8`), adding `3` unique cases (`TC_PDET_EXT_06`, `TC_CHK_04`, `TC_ORD_09`) — reports: [newman-dd-api1.html](reports/newman-dd-api1.html), [newman-dd-api2.html](reports/newman-dd-api2.html), [newman-dd-api3.html](reports/newman-dd-api3.html).
+  - **Design-Only (Excel/Audit, not standalone automated requests):** `40` secondary partition/ambiguity cases.
 - **Genuine bugs reproduced & reported:** `8` (`BUG-01` – `BUG-08`; personal repo Issues `#1`–`#8`, shared SUT repo `kqanGit/eshop-sut` Issues `#202`–`#209`)
 
-### Design & Audit Summary (132 Planned Cases)
-| API Endpoint | AI Generated | Audit: VALID | Audit: INVALID | Audit: INCOMPLETE | Extended (Step 3) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `GET /api/products/:id` | 38 | 33 | 2 | 3 | 6 |
-| `POST /api/checkout` | 38 | 30 | 1 | 7 | 6 |
-| `PUT /api/admin/orders/:id/status` | 38 | 31 | 1 | 6 | 6 |
-| **Total** | **114** | **94** | **4** | **16** | **18** |
+### Design & Audit Summary (132 Designed → 128 Active Audited Cases)
+| API Endpoint | AI Generated | Audit: VALID | Audit: INVALID (Excluded) | Audit: INCOMPLETE | Extended (Step 3) | Active Planned (Excel) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `GET /api/products/:id` | 38 | 33 | 2 | 3 | 6 | **42** |
+| `POST /api/checkout` | 38 | 30 | 1 | 7 | 6 | **43** |
+| `PUT /api/admin/orders/:id/status` | 38 | 31 | 1 | 6 | 6 | **43** |
+| **Total** | **114** | **94** | **4** | **16** | **18** | **128** |
 
 ### Newman Execution Summary (`http://localhost:3000`)
 | Collection Folder | Collection Requests (HTTP Execs) | Failed Assertions (SUT Bugs) |
@@ -75,8 +77,8 @@ HW06/
 | :--- | :---: | :--- |
 | Main Report (MD + PDF) | Done | [reports/Main_Report.md](reports/Main_Report.md), [reports/Main_Report.pdf](reports/Main_Report.pdf) |
 | Public GitHub Repo + Commit Log | Done | https://github.com/BHVPhuc/eshopSUT_HW06_APITesting · [git_commit_log.txt](git_commit_log.txt) |
-| Postman Collection + Newman HTML + `X-Student-Id` Screenshot | Done | [postman/eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [reports/newman-report.html](reports/newman-report.html), [postman_console_x_student_id.png](screenshots/postman_console_x_student_id.png) |
-| CI/CD Report (1 Pass + 1 Fail commit) | Done | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [reports/CICD_Report.md](reports/CICD_Report.md), [ci_pass_commit.png](screenshots/ci_pass_commit.png), [ci_fail_commit.png](screenshots/ci_fail_commit.png) |
+| Postman Collection + Newman HTML + `X-Student-Id` Screenshot | Done | [eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [eshop_hw06_data_driven.postman_collection.json](postman/eshop_hw06_data_driven.postman_collection.json), [newman-report.html](reports/newman-report.html), [newman-dd-api1..3.html](reports/newman-dd-api1.html), [Test_Traceability_Matrix.md](reports/Test_Traceability_Matrix.md), [postman_console_x_student_id.png](screenshots/postman_console_x_student_id.png) |
+| CI/CD Report (1 Pass + 1 Fail commit, all 3 APIs) | Done | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [eshop_hw06_ci_regression.postman_collection.json](postman/eshop_hw06_ci_regression.postman_collection.json), [reports/CICD_Report.md](reports/CICD_Report.md), [ci_pass_commit.png](screenshots/ci_pass_commit.png), [ci_fail_commit.png](screenshots/ci_fail_commit.png) |
 | Excel Test Cases & Test Summary | Done | [test-cases/HW06_TestCases_Audited_23120328.xlsx](test-cases/HW06_TestCases_Audited_23120328.xlsx) |
 | AI Test-Generator Diagram (self-drawn) + Pseudocode | Done | [agent-skill/architecture_diagram.png](agent-skill/architecture_diagram.png), [agent-skill/pseudocode.py](agent-skill/pseudocode.py) |
 | Bug Report + GitHub Issues Screenshots | Done | [reports/Bug_Report.md](reports/Bug_Report.md), [GitHub Issues (#1–#8)](https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues) (`screenshots/issue_bug01_*.png` – `issue_bug08_*.png`) |
