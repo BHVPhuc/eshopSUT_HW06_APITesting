@@ -57,6 +57,53 @@
 
 ---
 
+## 1b. Nhật ký tương tác AI — Step 4–6 (Thực thi, Bug/Issues, CI/CD, Truy vết & Hoàn thiện)
+
+### Tương tác #4 — Lưu sơ đồ kiến trúc, hướng dẫn Postman & chụp bằng chứng ban đầu
+- **Công cụ AI:** Antigravity (Gemini)
+- **Ngày giờ:** `2026-12-08 11:46–12:17 (UTC+7)`
+- **Prompt của sinh viên:**
+  > Kiểm tra các task còn thiếu theo plan của Phúc; lưu sơ đồ kiến trúc AI Test Generator tự vẽ, chụp lại kết quả CI/CD GitHub Actions, và hướng dẫn chi tiết cách import/chạy Postman Desktop để chụp ảnh Console hiển thị `X-Student-Id`.
+- **Kết quả AI trả về:** Lưu [architecture_diagram.png](../agent-skill/architecture_diagram.png), cập nhật [README.md](../README.md), hướng dẫn chạy Postman Desktop để sinh viên tự thực hiện và chụp ảnh [postman_console_x_student_id.png](../screenshots/postman_console_x_student_id.png) (`X-Student-Id: 23120328` trên `http://localhost:3000/api/login`).
+
+### Tương tác #5 — Tạo GitHub Issues (`BUG-01`–`BUG-08`) kèm ảnh bằng chứng Newman
+- **Công cụ AI:** Antigravity (Gemini)
+- **Ngày giờ:** `2026-12-08 12:19–12:42 (UTC+7)`
+- **Prompt của sinh viên:**
+  > Tiến hành tạo 8 GitHub Issues cho `BUG-01` – `BUG-08` trong `Bug_Report.md`, trích xuất ảnh bằng chứng từ `newman-report.html` nhúng vào từng Issue, chụp lại 8 trang Issue và đồng bộ thêm sang repo nhóm `kqanGit/eshop-sut`.
+- **Kết quả AI trả về:**
+  - Trích xuất `evidence_bug01.png` – `evidence_bug08.png` từ [newman-report.html](newman-report.html) (hiển thị URL `http://localhost:3000`, status code, response body và AssertionError).
+  - Tạo & cập nhật 8 Issues `#1`–`#8` trên repo cá nhân `BHVPhuc/eshopSUT_HW06_APITesting` kèm ảnh bằng chứng, chụp lại 8 ảnh [issue_bug01_product_detail_200_empty.png](../screenshots/issue_bug01_product_detail_200_empty.png) – [issue_bug08_canceled_to_delivered.png](../screenshots/issue_bug08_canceled_to_delivered.png).
+  - Tạo đồng bộ 8 Issues `#202`–`#209` gắn nhãn `Phúc`, `HW06`, `FR-06`/`FR-08` trên repo chung `kqanGit/eshop-sut`.
+
+### Tương tác #6 — Chấm điểm nghiêm khắc & bổ sung tuyên bố AI / bảng Assessment Template
+- **Công cụ AI:** Antigravity (Gemini)
+- **Ngày giờ:** `2026-12-08 12:45–12:48 (UTC+7)`
+- **Prompt của sinh viên:**
+  > Đóng vai giảng viên nghiêm khắc đánh giá điểm bài làm theo rubric HW06 và bổ sung các mục còn thiếu trước khi đóng gói nộp bài.
+- **Kết quả AI trả về:** Đề xuất điểm tự đánh giá nghiêm khắc **`91/100`** (`27 + 28 + 28 + 8`), bổ sung tuyên bố bắt buộc Section 9 vào [AI_Audit_Report.md](AI_Audit_Report.md), gỡ mục chưa có bằng chứng khỏi [Main_Report.md](Main_Report.md), và thêm bảng Assessment Template Section 15 vào [README.md](../README.md).
+
+### Tương tác #7 — Chuẩn hóa CI/CD đủ 3 API, thực thi CSV Data-Driven & lập bảng truy vết 132/128
+- **Công cụ AI:** Antigravity (Gemini)
+- **Ngày giờ:** `2026-12-08 13:00–13:12 (UTC+7)`
+- **Prompt của sinh viên:**
+  > Chỉnh sửa 3 điểm trước khi nộp: (1) bỏ giới hạn `--folder` trong CI/CD để có 1 run pass đủ 3 API và 1 run fail đúng 1 test case; (2) lập bảng đối chiếu từng case với kết quả Newman & chạy thực tế 3 file CSV; (3) thống nhất số liệu `132` thiết kế / `128` hoạt động sau audit và làm rõ giả định REST ở `BUG-01`.
+- **Kết quả AI trả về:**
+  - Tạo [eshop_hw06_ci_regression.postman_collection.json](../postman/eshop_hw06_ci_regression.postman_collection.json), cập nhật [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml), chạy thật commit fail đúng 1 case (`f918e5e`, run `47999331136`: `61` requests / `54` assertions / `1` fail) và commit pass đủ 3 API (`973365b`, run `47999535170`: `Success`), cập nhật [ci_fail_commit.png](../screenshots/ci_fail_commit.png), [ci_pass_commit.png](../screenshots/ci_pass_commit.png) và [CICD_Report.md](CICD_Report.md).
+  - Tạo [eshop_hw06_data_driven.postman_collection.json](../postman/eshop_hw06_data_driven.postman_collection.json), chạy `newman -d` xuất [newman-dd-api1.html](newman-dd-api1.html), [newman-dd-api2.html](newman-dd-api2.html), [newman-dd-api3.html](newman-dd-api3.html).
+  - Sinh bảng truy vết [Test_Traceability_Matrix.md](Test_Traceability_Matrix.md) và làm rõ giả định REST của `BUG-01` trong [Main_Report.md](Main_Report.md) và [Bug_Report.md](Bug_Report.md).
+
+### Tương tác #8 — Tự động hóa 100% (`128/128`) ca hợp lệ & phủ đủ `25/25` ô ma trận API 3
+- **Công cụ AI:** Antigravity (Gemini)
+- **Ngày giờ:** `2026-12-08 13:28–13:36 (UTC+7)`
+- **Prompt của sinh viên:**
+  > Bổ sung toàn bộ phần test còn thiếu của Phúc (40 ca Design-Only và 13 ô trạng thái còn thiếu trong ma trận 5×5 API 3, bao gồm `confirmed -> canceled`), chạy lại Newman, cập nhật báo cáo và đóng gói lại ZIP nộp bài.
+- **Kết quả AI trả về:**
+  - Mở rộng [order_status_transitions.csv](../postman/data/order_status_transitions.csv) lên đủ `25` cặp (`TC_ORD_M01`–`TC_ORD_M25`) và chạy lại [newman-dd-api3.html](newman-dd-api3.html) (`25` iterations, `160` HTTP requests, `24` pass / `1` fail `BUG-08`).
+  - Bổ sung 39 request còn thiếu (`API 1 +10`, `API 2 +17`, `API 3 +12`) vào [eshop_hw06.postman_collection.json](../postman/eshop_hw06.postman_collection.json), chạy lại [newman-report.html](newman-report.html) đạt **`152` HTTP requests, `129` assertions (`85` pass / `44` fail)** — phủ **100% (`128/128`)** ca hợp lệ sau audit (`0` Design-Only), cập nhật lại toàn bộ báo cáo, PDF và [23120328_HW06_AI_API_091.zip](../../23120328_HW06_AI_API_091.zip).
+
+---
+
 ## 2. Step 2 — Tự kiểm duyệt kết quả AI (`VALID` / `INVALID` / `INCOMPLETE`)
 
 Chi tiết rà soát toàn bộ 114 test cases được lưu tại [step2_audit_report.md](../test-cases/step2_audit_report.md) và [HW06_TestCases_Audited_23120328.xlsx](../test-cases/HW06_TestCases_Audited_23120328.xlsx).
