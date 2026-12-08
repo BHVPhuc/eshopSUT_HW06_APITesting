@@ -1,0 +1,8 @@
+﻿e26bf3d docs(reports): add Bug Report, Main Report, Vietnamese AI Audit, CI/CD workflow, and Agent Skill pseudocode
+3f4879e test(execute): add Postman collection, CSV data files, and Newman HTML report
+b7c5a01 feat(extend): add 18 extended test cases (6 per API) and update Excel
+1e7baaf docs(audit): complete Step 2 audit and export Excel workbook
+bbd18f3 feat(api3): generate Step 1 AI test cases for PUT /api/admin/orders/:id/status
+f3e84e8 feat(api2): generate Step 1 AI test cases for POST /api/checkout
+136b759 feat(api1): generate Step 1 AI test cases for GET /api/products/:id
+9eddf3a chore(setup): initialize HW06 workspace, Postman environment, and Newman for Phuc (23120328)
