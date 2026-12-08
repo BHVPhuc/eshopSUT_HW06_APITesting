@@ -42,6 +42,7 @@ jobs:
           sleep 3
           npx newman run postman/eshop_hw06.postman_collection.json \
             -e postman/eshop_local.postman_environment.json \
+            --folder "00 - Setup & Auth" \
             -r cli,htmlextra \
             --reporter-htmlextra-export reports/newman-ci-report.html
           STATUS=$?
