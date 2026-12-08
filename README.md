@@ -3,6 +3,7 @@
 - **Student:** Phúc (`23120328`)
 - **Course:** Software Testing — HW06-AI
 - **SUT:** EShop (`http://localhost:3000`)
+- **Public GitHub Repo:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting
 
 ## Assigned APIs (Phúc)
 1. **Pool A — `GET /api/products/:id`** *(FR-06: Product Detail View)*
@@ -56,9 +57,9 @@ HW06/
 | Deliverable | Status | Notes / Evidence |
 | :--- | :---: | :--- |
 | Main Report (MD + PDF) | MD Ready (PDF pending) | [reports/Main_Report.md](reports/Main_Report.md) |
-| Public GitHub Repo + Commit Log | Local Ready (New Repo Push pending) | [git_commit_log.txt](git_commit_log.txt) |
+| Public GitHub Repo + Commit Log | Done | https://github.com/BHVPhuc/eshopSUT_HW06_APITesting · [git_commit_log.txt](git_commit_log.txt) |
 | Postman Collection + Newman HTML + `X-Student-Id` Screenshot | Collection & HTML Ready (Screenshot pending) | [postman/eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [reports/newman-report.html](reports/newman-report.html) |
-| CI/CD Report (1 Pass + 1 Fail commit) | Workflow Ready (GitHub runs pending) | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [reports/CICD_Report.md](reports/CICD_Report.md) |
+| CI/CD Report (1 Pass + 1 Fail commit) | Links Verified (Screenshots pending) | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [reports/CICD_Report.md](reports/CICD_Report.md) |
 | Excel Test Cases & Test Summary | Done | [test-cases/HW06_TestCases_Audited_23120328.xlsx](test-cases/HW06_TestCases_Audited_23120328.xlsx) |
 | AI Test-Generator Diagram (self-drawn) + Pseudocode | Pseudocode Ready (Diagram self-draw pending) | [agent-skill/pseudocode.py](agent-skill/pseudocode.py) |
 | Bug Report + GitHub Issues Screenshots | Bug Report Ready (Issues pending) | [reports/Bug_Report.md](reports/Bug_Report.md) |
