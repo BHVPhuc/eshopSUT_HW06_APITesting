@@ -35,7 +35,6 @@ Bộ test trong Postman Collection [eshop_hw06.postman_collection.json](../postm
 5. **Secondary State Oracles Chaining:** Kết hợp gọi `GET /api/orders/my-orders`, `GET /api/cart` và `GET /api/admin/orders` để xác minh dữ liệu thật trong DB sau mỗi mutation.
 6. **Collection Runner Data Files (CSV):** Tạo 3 file CSV tại [postman/data/](../postman/data) (`product_detail_ids.csv`, `checkout_partitions.csv`, `order_status_transitions.csv`).
 7. **Newman CLI & HTML Reporter:** Chạy bằng `newman run ... -r cli,htmlextra` xuất báo cáo [newman-report.html](newman-report.html).
-8. **Mock Server & Monitor:** Hỗ trợ giả lập response khi backend offline và chạy kiểm thử định kỳ.
 
 ---
 

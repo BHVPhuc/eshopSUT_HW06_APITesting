@@ -8,6 +8,8 @@
   2. `POST /api/checkout` *(FR-08)*
   3. `PUT /api/admin/orders/:id/status` *(FR-18 + FR-10)*
 
+> **AI Usage Declaration (Mandatory — Section 9):** *"I use AI tools for the following tasks:"* hỗ trợ phân tích đặc tả `api_specification.md` + `README.md`, sinh bộ test case sơ bộ theo từng bước EP/BVA → State Machine → Security → Schema cho 3 API (`GET /api/products/:id`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`), và hỗ trợ chuyển đổi kịch bản kiểm thử đã kiểm duyệt sang Postman Collection JSON.
+
 ---
 
 ## 1. Nhật ký tương tác AI — Step 1 (Sinh test case)

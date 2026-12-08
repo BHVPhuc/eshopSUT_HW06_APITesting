@@ -36,6 +36,12 @@ HW06/
 
 ## Test Design & Newman Execution Summary
 
+- **APIs tested:** `3` (`GET /api/products/:id`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`)
+- **Test cases generated (AI):** `114` (`94 VALID`, `4 INVALID`, `16 INCOMPLETE`)
+- **Test cases added (Extend):** `18` (`6` per API) — **Total planned:** `132`
+- **Executed (Newman on `http://localhost:3000`):** `97` HTTP requests, `90` assertions (`61` passed, `29` failed)
+- **Genuine bugs reproduced & reported:** `8` (`BUG-01` – `BUG-08`; personal repo Issues `#1`–`#8`, shared SUT repo `kqanGit/eshop-sut` Issues `#202`–`#209`)
+
 ### Design & Audit Summary (132 Planned Cases)
 | API Endpoint | AI Generated | Audit: VALID | Audit: INVALID | Audit: INCOMPLETE | Extended (Step 3) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -54,6 +60,17 @@ HW06/
 | **Newman Official Totals (`run.stats`)** | **97 requests** | **29 failed / 90 total (61 passed)** |
 
 ## Self-Assessment Table
+
+### Assessment Template (Section 15)
+| No. | Criteria | Grade | Self-Assessed Grade |
+| :---: | :--- | :---: | :---: |
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | 27 |
+| 2 | API 2 — full pipeline (same criteria) | 30 | 28 |
+| 3 | API 3 — full pipeline (same criteria) | 30 | 28 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 8 |
+| | **Total** | **100** | **91** |
+
+### Deliverables Checklist
 | Deliverable | Status | Notes / Evidence |
 | :--- | :---: | :--- |
 | Main Report (MD + PDF) | Done | [reports/Main_Report.md](reports/Main_Report.md), [reports/Main_Report.pdf](reports/Main_Report.pdf) |
