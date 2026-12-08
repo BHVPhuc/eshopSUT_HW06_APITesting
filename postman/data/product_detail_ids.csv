@@ -1,0 +1,8 @@
+caseId,productIdParam,expectedStatus,description
+TC_PDET_DATA_01,1,200,Valid product ID 1
+TC_PDET_DATA_02,2,200,Valid product ID 2
+TC_PDET_DATA_03,999999,404,Non-existent product ID
+TC_PDET_DATA_04,0,404,Boundary ID 0
+TC_PDET_DATA_05,-1,400,Negative ID -1
+TC_PDET_DATA_06,abc,400,Non-numeric ID abc
+TC_PDET_DATA_07,1%20OR%201%3D1,400,SQLi boolean payload in :id

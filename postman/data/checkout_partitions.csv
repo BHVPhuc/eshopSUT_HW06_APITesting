@@ -1,0 +1,7 @@
+caseId,totalAmount,shippingAddress,expectedStatus,description
+TC_CHK_DATA_01,30000000,123 Le Loi Q1 TP.HCM,200,Valid checkout payload
+TC_CHK_DATA_02,0,123 Le Loi Q1 TP.HCM,400,Zero total_amount boundary
+TC_CHK_DATA_03,-50000,123 Le Loi Q1 TP.HCM,400,Negative total_amount
+TC_CHK_DATA_04,1,123 Le Loi Q1 TP.HCM,200,Tampered low total_amount (must recalc)
+TC_CHK_DATA_05,30000000,,400,Empty shipping_address
+TC_CHK_DATA_06,30000000,   ,400,Whitespace-only shipping_address

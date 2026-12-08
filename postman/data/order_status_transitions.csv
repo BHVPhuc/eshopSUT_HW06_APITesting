@@ -1,0 +1,9 @@
+caseId,startStatus,targetStatus,expectedStatus,transitionType,description
+TC_ORD_DATA_01,pending,confirmed,200,Valid,Normal confirmation
+TC_ORD_DATA_02,confirmed,shipping,200,Valid,Admin ships order
+TC_ORD_DATA_03,shipping,delivered,200,Valid,Admin completes delivery
+TC_ORD_DATA_04,pending,canceled,200,Valid,Cancel from pending
+TC_ORD_DATA_05,pending,shipping,400,Invalid Skip,Skip confirmed state
+TC_ORD_DATA_06,delivered,canceled,400,Invalid Final,Leave delivered final state
+TC_ORD_DATA_07,canceled,confirmed,400,Invalid Final,Leave canceled final state
+TC_ORD_DATA_08,shipping,confirmed,400,Invalid Backward,Move backward from shipping
