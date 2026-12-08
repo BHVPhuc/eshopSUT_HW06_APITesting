@@ -25,7 +25,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   2. Gửi `GET /api/products/1.5` (`TC_PDET_08`), `GET /api/products/abc` (`TC_PDET_09`), `GET /api/products/true` (`TC_PDET_10`), `GET /api/products/%27` (`TC_PDET_13`), và các chuỗi `1%20OR%201%3D1` (`TC_PDET_25`), `..%2F..%2Fapi%2Fadmin%2Fusers` (`TC_PDET_29`).
 - **Expected Result:** ID không tồn tại phải trả `404 Not Found` kèm thông báo lỗi; ID sai định dạng (`abc`, `1.5`, `-1`) phải trả `400` hoặc `404`.
 - **Actual Result:** Toàn bộ 15 request trên đều trả về **`200 OK`** với body rỗng **`{}`**.
-- **GitHub Issue Evidence:** `../screenshots/issue_bug01_product_detail_200_empty.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/1 · `../screenshots/issue_bug01_product_detail_200_empty.png`
 
 ### BUG-02: `[FR-08] POST /api/checkout succeeds (200 OK) when shopping cart is empty`
 - **Endpoint:** `POST /api/checkout`
@@ -35,7 +35,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   2. Gửi `POST http://localhost:3000/api/checkout` với `{"total_amount": 100000, "shipping_address": "123 Le Loi, TP.HCM"}` (`TC_CHK_03`).
 - **Expected Result:** Hệ thống phải từ chối (`400 Bad Request`) vì giỏ hàng đang trống.
 - **Actual Result:** Trả về **`200 OK`** `{"message":"Checkout successful","orderId":1}` và tạo đơn hàng khi không có sản phẩm nào trong giỏ (tương tự ở `TC_CHK_EXT_03` khi checkout lần 2 liên tiếp).
-- **GitHub Issue Evidence:** `../screenshots/issue_bug02_empty_cart_checkout.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/2 · `../screenshots/issue_bug02_empty_cart_checkout.png`
 
 ### BUG-03: `[FR-08] Shopping cart is not cleared after successful POST /api/checkout`
 - **Endpoint:** `POST /api/checkout` -> `GET /api/cart`
@@ -46,7 +46,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   3. Gọi `GET /api/cart` (`TC_CHK_EXT_02`).
 - **Expected Result:** `GET /api/cart` trả về mảng rỗng `[]`.
 - **Actual Result:** `GET /api/cart` vẫn trả về nguyên sản phẩm cũ `[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}]`.
-- **GitHub Issue Evidence:** `../screenshots/issue_bug03_cart_not_cleared.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/3 · `../screenshots/issue_bug03_cart_not_cleared.png`
 
 ### BUG-04: `[FR-08] POST /api/checkout trusts client-supplied total_amount (1 and -50000) instead of recalculating from cart`
 - **Endpoint:** `POST /api/checkout` (oracle: `GET /api/orders/my-orders`)
@@ -57,7 +57,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   3. Gọi `GET /api/orders/my-orders`.
 - **Expected Result:** Đơn hàng lưu trong DB phải có `total_amount = 30000000` hoặc bị từ chối `400`, tuyệt đối không lưu `1` hay `-50000`.
 - **Actual Result:** `GET /api/orders/my-orders` ghi nhận đơn hàng được lưu trực tiếp với `"total_amount": 1` và `"total_amount": -50000`.
-- **GitHub Issue Evidence:** `../screenshots/issue_bug04_checkout_total_tampering.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/4 · `../screenshots/issue_bug04_checkout_total_tampering.png`
 
 ### BUG-05: `[FR-08] POST /api/checkout accepts empty, whitespace-only, missing shipping_address, and empty body {}`
 - **Endpoint:** `POST /api/checkout`
@@ -67,7 +67,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   2. Lần lượt gửi `POST /api/checkout` với `shipping_address: ""` (`TC_CHK_10`), `shipping_address: "   "` (`TC_CHK_11`), thiếu key `shipping_address` (`TC_CHK_14`), và body rỗng `{}` (`TC_CHK_16`).
 - **Expected Result:** Tất cả phải bị từ chối với `400 Bad Request`.
 - **Actual Result:** Cả 4 request đều trả về **`200 OK`** `{"message":"Checkout successful","orderId":...}`.
-- **GitHub Issue Evidence:** `../screenshots/issue_bug05_checkout_validation.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/5 · `../screenshots/issue_bug05_checkout_validation.png`
 
 ### BUG-06: `[SEC-03] Missing Admin role check (Broken Access Control) on PUT /api/admin/orders/:id/status`
 - **Endpoint:** `PUT /api/admin/orders/:id/status`
@@ -77,7 +77,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   2. Dùng chính `userToken` gọi `PUT http://localhost:3000/api/admin/orders/{{orderDId}}/status` với body `{"status": "confirmed"}` (`TC_ORD_EXT_06`).
 - **Expected Result:** Hệ thống phải kiểm tra `role = 'admin'` trong JWT và trả về `403 Forbidden`.
 - **Actual Result:** Trả về **`200 OK`** `{"message":"Order status updated"}` và đơn hàng `Order D` thực sự chuyển sang `confirmed` (quan sát trên `GET /api/admin/orders`).
-- **GitHub Issue Evidence:** `../screenshots/issue_bug06_rbac_order_status.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/6 · `../screenshots/issue_bug06_rbac_order_status.png`
 
 ### BUG-07: `[FR-10] Normal user can cancel an order via PUT /api/orders/:id/cancel after Admin moved it to shipping`
 - **Endpoint:** `PUT /api/orders/:id/cancel` (cross-API với `PUT /api/admin/orders/:id/status`)
@@ -89,7 +89,7 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   4. Kiểm tra lại qua `GET /api/admin/orders` (`TC_ORD_EXT_01_Oracle`).
 - **Expected Result:** Bị từ chối (`400`/`403`) và đơn hàng giữ nguyên trạng thái `shipping`.
 - **Actual Result:** Trả về **`200 OK`** `{"message":"Order canceled successfully"}` và `GET /api/admin/orders` xác nhận trạng thái bị đổi thành `"canceled"`.
-- **GitHub Issue Evidence:** `../screenshots/issue_bug07_user_cancel_shipping.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/7 · `../screenshots/issue_bug07_user_cancel_shipping.png`
 
 ### BUG-08: `[FR-10] Final state canceled is not immutable: PUT /api/admin/orders/:id/status allows canceled -> delivered`
 - **Endpoint:** `PUT /api/admin/orders/:id/status` (oracle: `GET /api/admin/orders`)
@@ -100,4 +100,4 @@ Tất cả các bug dưới đây đều **đã được tái hiện trực ti�
   3. Kiểm tra lại qua `GET /api/admin/orders` (`TC_ORD_12_Oracle`).
 - **Expected Result:** Từ chối `400 Bad Request` và đơn vẫn ở `canceled` (tương tự như khi thử `canceled -> confirmed` bị chặn `400`).
 - **Actual Result:** Trả về **`200 OK`** `{"message":"Order status updated"}` và `GET /api/admin/orders` cho thấy `Order B` đã chuyển từ `canceled` sang `"delivered"`.
-- **GitHub Issue Evidence:** `../screenshots/issue_bug08_canceled_to_delivered.png`
+- **GitHub Issue Evidence:** https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues/8 · `../screenshots/issue_bug08_canceled_to_delivered.png`

@@ -14,7 +14,7 @@
 ```text
 HW06/
 ├── .github/workflows/api-tests.yml   # CI/CD GitHub Actions (SUT + Newman)
-├── agent-skill/pseudocode.py         # AI-Driven Test Generator pseudocode
+├── agent-skill/                      # AI-Driven Test Generator diagram (PNG) & pseudocode.py
 ├── postman/                          # Collection JSON, Environment JSON, Data CSVs
 ├── reports/                          # Main Report, AI Audit Report, Bug Report, CICD Report, Newman HTML
 ├── screenshots/                      # Postman Console (X-Student-Id), CI runs, GitHub Issues
@@ -58,9 +58,9 @@ HW06/
 | :--- | :---: | :--- |
 | Main Report (MD + PDF) | MD Ready (PDF pending) | [reports/Main_Report.md](reports/Main_Report.md) |
 | Public GitHub Repo + Commit Log | Done | https://github.com/BHVPhuc/eshopSUT_HW06_APITesting · [git_commit_log.txt](git_commit_log.txt) |
-| Postman Collection + Newman HTML + `X-Student-Id` Screenshot | Collection & HTML Ready (Screenshot pending) | [postman/eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [reports/newman-report.html](reports/newman-report.html) |
-| CI/CD Report (1 Pass + 1 Fail commit) | Links Verified (Screenshots pending) | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [reports/CICD_Report.md](reports/CICD_Report.md) |
+| Postman Collection + Newman HTML + `X-Student-Id` Screenshot | Done | [postman/eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [reports/newman-report.html](reports/newman-report.html), [postman_console_x_student_id.png](screenshots/postman_console_x_student_id.png) |
+| CI/CD Report (1 Pass + 1 Fail commit) | Done | [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml), [reports/CICD_Report.md](reports/CICD_Report.md), [ci_pass_commit.png](screenshots/ci_pass_commit.png), [ci_fail_commit.png](screenshots/ci_fail_commit.png) |
 | Excel Test Cases & Test Summary | Done | [test-cases/HW06_TestCases_Audited_23120328.xlsx](test-cases/HW06_TestCases_Audited_23120328.xlsx) |
-| AI Test-Generator Diagram (self-drawn) + Pseudocode | Pseudocode Ready (Diagram self-draw pending) | [agent-skill/pseudocode.py](agent-skill/pseudocode.py) |
-| Bug Report + GitHub Issues Screenshots | Bug Report Ready (Issues pending) | [reports/Bug_Report.md](reports/Bug_Report.md) |
+| AI Test-Generator Diagram (self-drawn) + Pseudocode | Done | [agent-skill/architecture_diagram.png](agent-skill/architecture_diagram.png), [agent-skill/pseudocode.py](agent-skill/pseudocode.py) |
+| Bug Report + GitHub Issues Screenshots | Done | [reports/Bug_Report.md](reports/Bug_Report.md), [GitHub Issues (#1–#8)](https://github.com/BHVPhuc/eshopSUT_HW06_APITesting/issues) (`screenshots/issue_bug01_*.png` – `issue_bug08_*.png`) |
 | AI Audit Report + AI Critique (200–300 words) | MD Ready (PDF pending) | [reports/AI_Audit_Report.md](reports/AI_Audit_Report.md) |
