@@ -1,4 +1,6 @@
-﻿d41ac9a docs(review): finalize 3-API CI/CD report, CSV data-driven runs, 132/128 traceability matrix, and PDF reports
+﻿1090b5e test(full-coverage): automate all 128 active cases and 25/25 API 3 state transitions
+65263d6 docs(git): update final git commit log after pre-submission fixes
+d41ac9a docs(review): finalize 3-API CI/CD report, CSV data-driven runs, 132/128 traceability matrix, and PDF reports
 973365b ci: run full 3-API CI regression suite (all API test cases passing)
 f918e5e ci: verify red quality gate with exactly 1 failing API test case (TC_CI_FAIL_01)
 478938e docs(git): update final git commit log
