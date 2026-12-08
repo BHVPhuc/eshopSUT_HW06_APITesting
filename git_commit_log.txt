@@ -1,4 +1,9 @@
-﻿e26bf3d docs(reports): add Bug Report, Main Report, Vietnamese AI Audit, CI/CD workflow, and Agent Skill pseudocode
+﻿4d2a63f docs(final): refresh GitHub Issue screenshots with evidence and export PDF reports
+90c9205 docs(evidence): add architecture diagram, Postman/CI screenshots, and Newman bug evidence
+c3cae92 docs(ci): add real passing and failing CI/CD commit and run links
+e0d21ce ci: run passing smoke folder to verify green pipeline
+eda64a2 docs(git): export git commit log
+e26bf3d docs(reports): add Bug Report, Main Report, Vietnamese AI Audit, CI/CD workflow, and Agent Skill pseudocode
 3f4879e test(execute): add Postman collection, CSV data files, and Newman HTML report
 b7c5a01 feat(extend): add 18 extended test cases (6 per API) and update Excel
 1e7baaf docs(audit): complete Step 2 audit and export Excel workbook
